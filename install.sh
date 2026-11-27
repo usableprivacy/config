@@ -98,7 +98,7 @@ echo "[✓]"
 echo -ne "Install knot-resolver ... \t\t\t"
 
 apt-get -qq update &>/dev/null
-ver=$(apt-cache policy knot-resolver | awk '/Candidate:/ {print $2}') && sudo apt-get -y install "knot-resolver=$ver" "knot-resolver-module-http=$ver lua-psl" &>/dev/null
+ver=$(apt-cache policy knot-resolver | awk '/Candidate:/ {print $2}') && apt-get -y install "knot-resolver=$ver" "knot-resolver-module-http=$ver" lua-psl &>/dev/null
 
 if ! nmcli dev show $kresd_device &>/dev/null; then
   nmcli connection add type dummy ifname $kresd_device ipv4.method manual ipv4.addresses $kresd_ip/24 &>/dev/null
