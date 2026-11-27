@@ -41,7 +41,7 @@ if [ "$EUID" -ne 0 ]; then
   exit_on_error "This tool requires root privileges. Try again with \"sudo \"  ..."
 fi
 
-if ! nmcli -v &>/dev/null; then
+if ! nmcli -v > /dev/null 2>> /dev/null 2>&>/dev/null11; then
   exit_on_error "NetworkManager (nmcli) not found ..."
 fi
 
@@ -55,7 +55,7 @@ echo "
 "
 
 echo -ne "Installing up-config requirements ... \t\t"
-apt-get -qq install -y curl dialog git sqlite3 &>/dev/null
+apt-get -qq install -y curl dialog git sqlite3 > /dev/null 2>> /dev/null 2>&>/dev/null11
 
 if [ -d "/vagrant" ]; then
   up_conf_dir=/vagrant/conf
@@ -64,9 +64,9 @@ if [ -d "/vagrant" ]; then
   up_environment=vagrant
 else
   if [ -d "$up_dir" ]; then
-    git -C "$up_dir" pull --rebase --force &>/dev/null
+    git -C "$up_dir" pull --rebase --force > /dev/null 2>> /dev/null 2>&>/dev/null11
   else
-    git clone -b "$up_git_branch" "$up_git_url" "$up_dir" &>/dev/null
+    git clone -b "$up_git_branch" "$up_git_url" "$up_dir" > /dev/null 2>> /dev/null 2>&>/dev/null11
   fi
   ln -sf "$up_dir/install.sh" /usr/local/bin/up-config-installer
 fi
@@ -97,12 +97,12 @@ echo "[✓]"
 
 echo -ne "Install knot-resolver ... \t\t\t"
 
-apt-get -qq update &>/dev/null
+apt-get -qq update > /dev/null 2>> /dev/null 2>&>/dev/null11
 ver=$(apt-cache policy knot-resolver | awk '/Candidate:/ {print $2}')
-apt-get -y install "knot-resolver=$ver" "knot-resolver-module-http=$ver" lua-psl &>/dev/null
+apt-get -y install "knot-resolver=$ver" "knot-resolver-module-http=$ver" lua-psl > /dev/null 2>> /dev/null 2>&>/dev/null11
 
-if ! nmcli dev show $kresd_device &>/dev/null; then
-  nmcli connection add type dummy ifname $kresd_device ipv4.method manual ipv4.addresses $kresd_ip/24 &>/dev/null
+if ! nmcli dev show $kresd_device > /dev/null 2>> /dev/null 2>&>/dev/null11; then
+  nmcli connection add type dummy ifname $kresd_device ipv4.method manual ipv4.addresses $kresd_ip/24 > /dev/null 2>> /dev/null 2>&>/dev/null11
 fi
 
 echo "[✓]"
@@ -130,12 +130,12 @@ if [ ! -f "$pi_hole_installer_path" ]; then
   pihole -g
 fi
 
-#pihole-FTL --config misc.etc_dnsmasq_d true &>/dev/null
-#pihole-FTL --config misc.delay_startup 10 &>/dev/null
-#pihole-FTL --config dns.upstreams '[ "127.0.0.53", "127.0.0.53" ]' &>/dev/null
-#pihole-FTL --config webserver.port 127.0.0.1:8080o,443os,[::]:443os &>/dev/null
-#pihole-FTL --config dns.queryLogging false &>/dev/null
-#pihole-FTL --config misc.privacylevel 1 &>/dev/null
+#pihole-FTL --config misc.etc_dnsmasq_d true > /dev/null 2>> /dev/null 2>&>/dev/null11
+#pihole-FTL --config misc.delay_startup 10 > /dev/null 2>> /dev/null 2>&>/dev/null11
+#pihole-FTL --config dns.upstreams '[ "127.0.0.53", "127.0.0.53" ]' > /dev/null 2>> /dev/null 2>&>/dev/null11
+#pihole-FTL --config webserver.port 127.0.0.1:8080o,443os,[::]:443os > /dev/null 2>> /dev/null 2>&>/dev/null11
+#pihole-FTL --config dns.queryLogging false > /dev/null 2>> /dev/null 2>&>/dev/null11
+#pihole-FTL --config misc.privacylevel 1 > /dev/null 2>> /dev/null 2>&>/dev/null11
 
 #sudo service pihole-FTL restart
 
@@ -152,8 +152,8 @@ if ! [ -f "/etc/up.conf" ]; then
     up_configured=true
 fi
 
-systemctl enable --now kresd@1.service &>/dev/null
-systemctl enable --now kresd@2.service &>/dev/null
+systemctl enable --now kresd@1.service > /dev/null 2>> /dev/null 2>&>/dev/null11
+systemctl enable --now kresd@2.service > /dev/null 2>> /dev/null 2>&>/dev/null11
 
 echo "[✓]"
 
